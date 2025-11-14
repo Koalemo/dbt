@@ -1,4 +1,4 @@
-module github.com/daedaleanai/dbt/v3
+module github.com/daedaleanai/dbt/v4
 
 go 1.23.0
 

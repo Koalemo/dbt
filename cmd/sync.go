@@ -221,7 +221,12 @@ func dependencyNames(file module.ModuleFile) []string {
 		if modType == module.GitModuleType {
 			// Ensure that the dependency name matches the name of the git repo, since otherwise `module.Name()`
 			// is broken.
-			expectedName := strings.TrimSuffix(path.Base(dep.URL), ".git")
+			expectedName := ""
+			if strings.HasSuffix(url, ".git") {
+				expectedName = strings.TrimSuffix(path.Base(dep.URL), ".git")
+			} else {
+				expectedName = path.Base(dep.URL)
+			}
 			if expectedName != name {
 				log.Fatal("Dependency name does not match git repo name. Rename dependency %s to %s\n", name, expectedName)
 			}

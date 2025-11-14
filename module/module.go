@@ -362,6 +362,10 @@ func DetermineModuleType(url, moduleTypeString string) ModuleType {
 		log.Debug("Module URL ends in '.git'. Trying to create a new git module.\n")
 		return GitModuleType
 	}
+	if strings.HasPrefix(url, "git:") {
+		log.Debug("Module URL starts with 'git:'. Trying to create a new git module.\n")
+		return GitModuleType
+	}
 	if strings.HasSuffix(url, ".tar.gz") {
 		log.Debug("Module URL ends in '.tar.gz'. Trying to create a new TarModule.\n")
 		return TarGzModuleType
